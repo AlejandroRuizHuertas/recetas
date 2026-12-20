@@ -29,7 +29,7 @@ services:
     # Sin puertos publicados: el acceso es solo a través del túnel.
     # Para probar en local, descomenta:
     # ports:
-    #   - "3000:3000"
+    #   - "3999:3999"
 
   tunnel:
     image: cloudflare/cloudflared:latest

@@ -15,7 +15,7 @@ FROM node:24-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
-    PORT=3000 \
+    PORT=3999 \
     HOSTNAME=0.0.0.0 \
     UPLOAD_DIR=/app/uploads
 RUN addgroup -S app && adduser -S app -G app \
@@ -26,5 +26,5 @@ COPY --from=build --chown=app:app /app/public ./public
 COPY --from=build --chown=app:app /app/drizzle ./drizzle
 COPY --from=build --chown=app:app /app/scripts/migrate.mjs ./scripts/migrate.mjs
 USER app
-EXPOSE 3000
+EXPOSE 3999
 CMD ["sh", "-c", "node scripts/migrate.mjs && node server.js"]

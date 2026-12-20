@@ -8,7 +8,7 @@ Recetario personal autoalojado. Cualquiera con el enlace puede ver las recetas; 
 ## Desplegar en el servidor
 
 1. Crea el túnel en Cloudflare (Zero Trust → Networks → Tunnels → *Create a tunnel* → Cloudflared) y copia su token.
-2. En la configuración del túnel, añade un *Public hostname* (p. ej. `recetas.tudominio.com`) con servicio `http://web:3000`.
+2. En la configuración del túnel, añade un *Public hostname* (p. ej. `recetas.tudominio.com`) con servicio `http://web:3999`.
 3. Copia `.env.example` a `.env` y rellénalo:
 
    ```bash
@@ -28,6 +28,8 @@ Recetario personal autoalojado. Cualquiera con el enlace puede ver las recetas; 
    ```
 
 5. Abre tu hostname, pulsa **Entrar como admin** al pie de la página, entra con `admin` y la contraseña de `ADMIN_INITIAL_PASSWORD`, y elige tu contraseña. A partir de ahí la inicial deja de funcionar.
+
+La app escucha en el puerto 3999 dentro de su contenedor.
 
 Las migraciones de la base de datos se aplican solas cada vez que arranca el contenedor `web`.
 
