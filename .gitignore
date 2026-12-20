@@ -1,0 +1,48 @@
+# Dependencias
+node_modules/
+.pnpm-store/
+
+# Builds de Next.js
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Entorno y secretos (contraseña admin, credenciales de BD, token del túnel)
+.env
+.env.*
+!.env.example
+
+# Datos locales de Docker (volúmenes montados como carpetas)
+data/
+uploads/
+postgres-data/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Tests y cobertura
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Claude Code: ajustes locales de cada máquina
+.claude/settings.local.json
+
+# Impeccable: configuración local (el resto de .impeccable/ sí se versiona)
+.impeccable/config.local.json
