@@ -1176,3 +1176,23 @@ h1.brand-heading {
 .section-head .switch {
   margin-bottom: -10px;
 }
+
+/* Acciones de sesión arriba a la derecha: entrar, salir y nueva receta. */
+.cover-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.cover-actions .btn,
+.running-head .btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 419px) {
+  .cover-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

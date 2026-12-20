@@ -5,6 +5,7 @@ import { PlusIcon } from "@/components/icons";
 import { RecipeImage } from "@/components/recipe-image";
 import { indexLetter } from "@/components/recipe-letter";
 import { SearchField } from "@/components/search-field";
+import { SessionLink } from "@/components/session-link";
 import { SiteFoot } from "@/components/site-foot";
 import { ThumbIndex } from "@/components/thumb-index";
 
@@ -40,14 +41,17 @@ export default async function Home({ searchParams }: Props) {
                 <span className="tag">{total === 1 ? "1 receta" : `${total} recetas`}</span>
               </div>
             </div>
-            {isAdmin && (
-              <Link href="/recetas/nueva" className="btn">
-                <PlusIcon size={18} />
-                <span>
-                  Nueva<span className="hide-narrow">&nbsp;receta</span>
-                </span>
-              </Link>
-            )}
+            <div className="cover-actions">
+              {isAdmin && (
+                <Link href="/recetas/nueva" className="btn">
+                  <PlusIcon size={18} />
+                  <span>
+                    Nueva<span className="hide-narrow">&nbsp;receta</span>
+                  </span>
+                </Link>
+              )}
+              <SessionLink signedIn={!!user} />
+            </div>
           </div>
           <SearchField initial={query} />
         </div>
@@ -109,7 +113,7 @@ export default async function Home({ searchParams }: Props) {
         {letters.length > 0 && <ThumbIndex present={letters} />}
       </div>
 
-      <SiteFoot signedIn={!!user} />
+      <SiteFoot />
     </>
   );
 }

@@ -89,7 +89,7 @@ export default async function RecipePage({ params }: Props) {
         </div>
       </main>
 
-      <SiteFoot signedIn={!!user} />
+      <SiteFoot />
     </>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { SimpleCover } from "@/components/simple-cover";
+import { SessionLink } from "@/components/session-link";
 import { SiteFoot } from "@/components/site-foot";
 import { PasswordForm } from "./password-form";
 
@@ -18,6 +19,7 @@ export default async function ChangePasswordPage() {
       <SimpleCover
         title={firstTime ? "Elige tu contraseña" : "Cambiar contraseña"}
         back={firstTime ? undefined : { href: "/", label: "Índice" }}
+        actions={<SessionLink signedIn />}
       />
       <main id="contenido" className="form-page narrow">
         <p className="form-intro">
@@ -27,7 +29,7 @@ export default async function ChangePasswordPage() {
         </p>
         <PasswordForm />
       </main>
-      <SiteFoot signedIn />
+      <SiteFoot />
     </>
   );
 }
