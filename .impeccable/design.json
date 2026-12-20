@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T00:00:00Z",
+  "title": "Design System: Recetario",
+  "extensions": {
+    "colorMeta": {
+      "cover-red": { "role": "primary", "displayName": "Cover Red", "canonical": "#d8341e", "tonalRamp": ["#3d0f08", "#651a0e", "#8e2212", "#b02a17", "#d8341e", "#ec6a55", "#f6ab9f", "#fde6e1"] },
+      "cover-red-deep": { "role": "primary", "displayName": "Cover Red Deep", "canonical": "#b02a17", "tonalRamp": ["#330c06", "#57150b", "#7c1d10", "#b02a17", "#d0472f", "#e78473", "#f4bdb3", "#fcebe7"] },
+      "on-red-soft": { "role": "primary", "displayName": "On-Red Soft", "canonical": "#ffe1da", "tonalRamp": ["#4a1a10", "#7a3326", "#a8513f", "#cf7563", "#ea9e8d", "#f8c3b7", "#ffe1da", "#fff4f1"] },
+      "index-yellow": { "role": "secondary", "displayName": "Index Yellow", "canonical": "#f2c230", "tonalRamp": ["#3a2c04", "#5f4808", "#86660d", "#b08713", "#f2c230", "#f6d468", "#fbedb8", "#fef9e8"] },
+      "index-yellow-soft": { "role": "secondary", "displayName": "Index Yellow Soft", "canonical": "#fbedb8", "tonalRamp": ["#3a2c04", "#5f4808", "#86660d", "#b08713", "#e0b22a", "#f6d468", "#fbedb8", "#fef9e8"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#141414", "tonalRamp": ["#141414", "#333333", "#4a4a4a", "#6b6b6b", "#b5b5b2", "#c9c9c6", "#e2e2e0", "#f3f3f1"] },
+      "ink-soft": { "role": "neutral", "displayName": "Ink Soft", "canonical": "#4a4a4a", "tonalRamp": ["#141414", "#333333", "#4a4a4a", "#6b6b6b", "#b5b5b2", "#c9c9c6", "#e2e2e0", "#f3f3f1"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#ffffff", "tonalRamp": ["#141414", "#333333", "#4a4a4a", "#6b6b6b", "#b5b5b2", "#e2e2e0", "#f3f3f1", "#ffffff"] },
+      "paper-tint": { "role": "neutral", "displayName": "Paper Tint", "canonical": "#f3f3f1", "tonalRamp": ["#141414", "#333333", "#4a4a4a", "#6b6b6b", "#b5b5b2", "#c9c9c6", "#e2e2e0", "#f3f3f1"] },
+      "rule": { "role": "neutral", "displayName": "Rule", "canonical": "#e2e2e0", "tonalRamp": ["#141414", "#333333", "#4a4a4a", "#6b6b6b", "#b5b5b2", "#c9c9c6", "#e2e2e0", "#f3f3f1"] },
+      "danger": { "role": "error", "displayName": "Danger", "canonical": "#b02a17", "tonalRamp": ["#330c06", "#57150b", "#8e2212", "#b02a17", "#d0472f", "#e78473", "#f4bdb3", "#fcebe7"] }
+    },
+    "typographyMeta": {
+      "brand": { "displayName": "Brand", "purpose": "The Recetario wordmark on the home cover; 3.5rem from 720px, 1.5rem on secondary covers." },
+      "display": { "displayName": "Display", "purpose": "Recipe title on the red cover; 3rem from 720px." },
+      "headline": { "displayName": "Headline", "purpose": "Empty-state headings." },
+      "title": { "displayName": "Title", "purpose": "Section heads (Ingredientes, Pasos)." },
+      "entry": { "displayName": "Entry", "purpose": "Index entry titles on phone; 1.25rem from 720px." },
+      "reading": { "displayName": "Reading", "purpose": "Ingredients (line-height 1.4) and steps (1.55), measure 68ch." },
+      "body": { "displayName": "Body", "purpose": "Default text and inputs, tabular numerals." },
+      "label": { "displayName": "Label", "purpose": "Buttons, field labels, tags, counts." },
+      "letter": { "displayName": "Letter", "purpose": "Red index letter headings over a 2px ink rule." },
+      "step-numeral": { "displayName": "Step Numeral", "purpose": "Large red step numbers in a 48px column; ink on the current step." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "t-fast", "value": "160ms", "purpose": "Hover colour changes on buttons and entries, switch track and thumb." },
+      { "name": "ease", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Standard ease-out for all transitions." },
+      { "name": "pending", "value": "900ms scaleX 0 to 1, infinite", "purpose": "Yellow bar along the search field while results load." },
+      { "name": "reduced-motion", "value": "durations 0.01ms", "purpose": "All transitions and animations collapse under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "narrow", "value": "419px", "purpose": "Below this, secondary button words hide." },
+      { "name": "wide", "value": "720px", "purpose": "32px gutter, 36px rail, two index columns, recipe split 5fr/7fr." },
+      { "name": "wider", "value": "1040px", "purpose": "Three index columns, 21:9 recipe photo." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid ink action, square, 44px tall.",
+      "html": "<button class=\"ds-btn\">Guardar receta</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 2px solid #141414; border-radius: 0; background: #141414; color: #fff; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-weight: 700; font-size: 0.9375rem; line-height: 1; cursor: pointer; transition: background-color 160ms cubic-bezier(0.22,1,0.36,1), border-color 160ms cubic-bezier(0.22,1,0.36,1); } .ds-btn:hover { background: #333; border-color: #333; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 3px solid #141414; outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Outlined secondary action.",
+      "html": "<button class=\"ds-btn-ghost\">Cancelar</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 2px solid #141414; border-radius: 0; background: transparent; color: #141414; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-weight: 700; font-size: 0.9375rem; line-height: 1; cursor: pointer; transition: background-color 160ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-ghost:hover { background: #f3f3f1; } .ds-btn-ghost:active { transform: translateY(1px); } .ds-btn-ghost:focus-visible { outline: 3px solid #141414; outline-offset: 2px; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive confirmation (delete recipe).",
+      "html": "<button class=\"ds-btn-danger\">Borrar</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 2px solid #b02a17; border-radius: 0; background: #b02a17; color: #fff; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-weight: 700; font-size: 0.9375rem; line-height: 1; cursor: pointer; transition: background-color 160ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-danger:hover { background: #8e2212; border-color: #8e2212; } .ds-btn-danger:active { transform: translateY(1px); } .ds-btn-danger:focus-visible { outline: 3px solid #141414; outline-offset: 2px; }"
+    },
+    {
+      "name": "Cover with Count Tag and Search",
+      "kind": "custom",
+      "refersTo": "search-field",
+      "description": "Full-bleed red masthead: wordmark, yellow count tag, white square search field.",
+      "html": "<header class=\"ds-cover\"><div class=\"ds-brand\">Recetario</div><span class=\"ds-tag\">24 recetas</span><label class=\"ds-search\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-4-4\"/></svg><input type=\"search\" placeholder=\"Buscar receta…\" aria-label=\"Buscar receta\"></label></header>",
+      "css": ".ds-cover { background: #d8341e; color: #fff; padding: 22px 16px 18px; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; } .ds-brand { font-weight: 800; font-size: 2.875rem; line-height: 0.95; letter-spacing: -0.03em; } .ds-tag { display: inline-block; margin-top: 10px; background: #f2c230; color: #141414; font-weight: 800; font-size: 0.9375rem; line-height: 1.2; padding: 3px 8px; } .ds-search { position: relative; display: flex; align-items: center; margin-top: 16px; height: 50px; max-width: 560px; background: #fff; color: #141414; } .ds-search svg { position: absolute; left: 14px; pointer-events: none; } .ds-search input { width: 100%; height: 100%; border: 0; border-radius: 0; padding: 0 44px; background: transparent; font: inherit; font-size: 1.0625rem; color: inherit; -webkit-appearance: none; appearance: none; } .ds-search input::placeholder { color: #6b6b6b; } .ds-search input:focus-visible { outline: 3px solid #f2c230; outline-offset: 0; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Square 2px ink field with yellow focus.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-label\">Título</span><input class=\"ds-input\" value=\"Tortilla de patatas\"></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; color: #141414; } .ds-label { font-weight: 700; font-size: 0.9375rem; } .ds-input { width: 100%; min-height: 48px; padding: 10px 12px; border: 2px solid #141414; border-radius: 0; background: #fff; font: inherit; font-size: 1.0625rem; line-height: 1.4; color: inherit; } .ds-input:focus-visible { outline: 3px solid #f2c230; outline-offset: 0; } .ds-input[aria-invalid='true'] { border-color: #b02a17; }"
+    },
+    {
+      "name": "Index Entry",
+      "kind": "card",
+      "refersTo": "index-entry",
+      "description": "Letter heading over hairline-ruled entries: photo plus title only.",
+      "html": "<section class=\"ds-group\"><h2 class=\"ds-letter\">T</h2><a class=\"ds-entry\" href=\"#\"><span class=\"ds-thumb\"><svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M24 14c-2 3 2 5 0 8M32 11c-2 3 2 5 0 8M40 14c-2 3 2 5 0 8\"/><path d=\"M8 30h48c0 13-10 22-24 22S8 43 8 30z\"/><path d=\"M22 52h20\"/></svg></span><span class=\"ds-entry-title\">Tortilla de patatas</span></a></section>",
+      "css": ".ds-group { font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; color: #141414; } .ds-letter { margin: 0; font-weight: 800; font-size: 0.8125rem; letter-spacing: 0.04em; color: #d8341e; padding: 18px 0 6px; border-bottom: 2px solid #141414; } .ds-entry { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 12px; padding: 12px 8px 12px 0; border-bottom: 1px solid #e2e2e0; color: inherit; text-decoration: none; transition: background-color 160ms cubic-bezier(0.22,1,0.36,1); } .ds-entry:hover { background: #f3f3f1; } .ds-entry:hover .ds-entry-title { text-decoration: underline; } .ds-entry:focus-visible { outline: 3px solid #141414; outline-offset: 2px; } .ds-thumb { width: 64px; height: 64px; display: grid; place-items: center; background: #f3f3f1; color: #d8341e; } .ds-thumb svg { width: 46%; } .ds-entry-title { font-size: 1.125rem; font-weight: 700; line-height: 1.2; }"
+    },
+    {
+      "name": "Thumb Index",
+      "kind": "nav",
+      "refersTo": "thumb-tab-current",
+      "description": "Vertical A–Z rail; current letter white on red, empty letters greyed.",
+      "html": "<nav class=\"ds-thumbs\" aria-label=\"Índice alfabético\"><a href=\"#\">A</a><span>B</span><a href=\"#\">C</a><a href=\"#\" aria-current=\"true\">T</a><span>U</span></nav>",
+      "css": ".ds-thumbs { display: flex; flex-direction: column; align-items: center; width: 28px; padding: 12px 0; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; } .ds-thumbs a, .ds-thumbs span { display: grid; place-items: center; width: 24px; height: 24px; font-size: 0.75rem; font-weight: 800; line-height: 1; text-decoration: none; color: #141414; } .ds-thumbs span { color: #b5b5b2; } .ds-thumbs a:hover { color: #d8341e; } .ds-thumbs a[aria-current='true'] { background: #d8341e; color: #fff; } .ds-thumbs a:focus-visible { outline: 3px solid #141414; outline-offset: 2px; }"
+    },
+    {
+      "name": "Steps",
+      "kind": "custom",
+      "refersTo": "step-current",
+      "description": "Numbered steps as buttons; the current step is one yellow band.",
+      "html": "<ol class=\"ds-steps\"><li class=\"ds-step\"><button><span class=\"ds-num\">1</span><span>Pela y corta las patatas en láminas finas.</span></button></li><li class=\"ds-step\" data-current=\"true\"><button><span class=\"ds-num\">2</span><span>Fríelas a fuego medio hasta que estén tiernas.</span></button></li></ol>",
+      "css": ".ds-steps { list-style: none; margin: 0; padding: 0 16px; max-width: 68ch; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; color: #141414; } .ds-step { border-bottom: 1px solid #e2e2e0; } .ds-step button { display: grid; grid-template-columns: 48px 1fr; gap: 8px; width: 100%; padding: 16px 8px 16px 0; border: 0; background: transparent; text-align: left; font: inherit; font-size: 1.125rem; line-height: 1.55; color: inherit; cursor: pointer; } .ds-step button:focus-visible { outline: 3px solid #141414; outline-offset: 2px; } .ds-num { font-weight: 800; font-size: 1.75rem; line-height: 1; color: #d8341e; padding-top: 2px; } .ds-step[data-current='true'] { background: #f2c230; border-bottom-color: #f2c230; margin: 0 -16px; padding: 0 16px; } .ds-step[data-current='true'] .ds-num { color: #141414; }"
+    },
+    {
+      "name": "Switch",
+      "kind": "custom",
+      "description": "Square on/off switch (keep screen awake).",
+      "html": "<button class=\"ds-switch\" role=\"switch\" aria-checked=\"true\"><span class=\"ds-track\"></span>Pantalla encendida</button>",
+      "css": ".ds-switch { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; border: 0; background: none; padding: 0; font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif; font-size: 0.9375rem; font-weight: 700; color: #141414; cursor: pointer; } .ds-switch:focus-visible { outline: 3px solid #141414; outline-offset: 2px; } .ds-track { position: relative; width: 40px; height: 24px; background: #c9c9c6; transition: background-color 160ms cubic-bezier(0.22,1,0.36,1); } .ds-track::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; background: #fff; transition: transform 160ms cubic-bezier(0.22,1,0.36,1); } .ds-switch[aria-checked='true'] .ds-track { background: #141414; } .ds-switch[aria-checked='true'] .ds-track::after { transform: translateX(16px); background: #f2c230; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Kitchen Reference Book",
+    "overview": "Recetario is the cookbook that lives on the counter, not the food blog that lives on a feed. The home screen is a book's alphabetical index: a red cover printed full-bleed across the top, then entries listed under bold letter headings, separated by hairline rules, with a vertical A–Z thumb index on the right edge like the notched tabs of a reference book. Opening an entry reads like turning to its page: the red cover again carries the title, then ingredients and numbered steps set large enough to read from arm's length while cooking.\n\nThe world is printed matter. Square corners everywhere, flat solid colour, rules instead of boxes, one hyperlegible typeface at three weights. Colour is spent sparingly and by job: red owns covers and the index's wayfinding, yellow marks where you are (the count on the cover, the step you are on), and everything else is ink on white. Entries carry only a photo and a title; recipes have no catalogue numbers. It refuses the photo wall of rounded cards, soft pastels, and floating shadows.",
+    "keyCharacteristics": [
+      "Full-bleed red cover on every surface, white type on it.",
+      "Alphabetical index with letter headings, hairline-ruled entries, and a sticky A–Z thumb rail.",
+      "One family (Atkinson Hyperlegible Next) at 400, 700, 800; no second face.",
+      "Zero radius, zero shadows; structure comes from 2px ink rules and 1px hairlines.",
+      "Yellow means \"you are here\"; it is never decoration."
+    ],
+    "rules": [
+      { "name": "The Cover Rule", "body": "Red is a printed cover, not an accent: it fills the full width of the masthead on every surface and otherwise appears only as small wayfinding marks (letter headings, step numerals, the current thumb tab). Never use red for a large panel inside the page body.", "section": "colors" },
+      { "name": "The You-Are-Here Rule", "body": "Yellow marks position or focus only: the count, the current step, selection, keyboard focus on fields, progress. If a yellow element does not answer \"where am I\" or \"what is happening\", it is wrong.", "section": "colors" },
+      { "name": "The One Voice Rule", "body": "One family at three weights. Never add a display face or a monospace; size and weight 800 carry every heading.", "section": "typography" },
+      { "name": "The Printed Page Rule", "body": "Nothing floats. If an element needs separation, give it a rule or a ground colour, never a box-shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do fill the full width of every masthead with Cover Red (#d8341e) and set its text white.",
+      "Do keep every corner square (radius 0) and every surface flat.",
+      "Do separate list items with 1px #e2e2e0 hairlines and head groups with a 2px #141414 rule.",
+      "Do reserve Index Yellow (#f2c230) for position and focus: the count, the current step, selection, field focus, progress.",
+      "Do set step numerals large (1.75rem, 800) in red, ink when current.",
+      "Do keep index entries to photo plus title; use the drawn bowl when a recipe has no photo.",
+      "Do keep every tap target at least 44px."
+    ],
+    "donts": [
+      "Don't add catalogue or reference numbers to recipes; entries are identified by title alone.",
+      "Don't use rounded cards, pill buttons, soft pastel palettes, or a photo wall grid; that is the food-blog default this book refuses.",
+      "Don't use box-shadows of any kind.",
+      "Don't introduce a second typeface; Atkinson Hyperlegible Next at 400/700/800 carries everything.",
+      "Don't use yellow or red as decorative fills inside the page body.",
+      "Don't animate the current-step change; it switches instantly."
+    ]
+  }
+}

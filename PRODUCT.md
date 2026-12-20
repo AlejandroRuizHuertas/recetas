@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-delegated: Next.js (App Router, TypeScript) + PostgreSQL + Prisma. Un único servicio web full-stack (UI y API en el mismo proceso) mantiene el compose pequeño y el mantenimiento sencillo para un solo usuario.
+delegated: Next.js 16 (App Router, TypeScript) + PostgreSQL 17 + Drizzle ORM. Un único servicio web full-stack (UI y acciones de servidor en el mismo proceso) mantiene el compose pequeño; Drizzle evita binarios de motor en la imagen y aplica migraciones SQL al arrancar.
 
 Infraestructura confirmada:
 - Todo se define en un `docker-compose.yml`: servicio web, base de datos PostgreSQL y volúmenes persistentes.
@@ -43,7 +43,10 @@ Recetario propio, sin anuncios, sin cuentas de terceros y alojado en el servidor
 - **Pantalla principal:** buscador arriba y cuadrícula de cards con imagen y título de cada receta.
 - **Receta:** título, imagen (subida como archivo; si no hay, se muestra un placeholder), ingredientes y pasos.
 - Idioma de la interfaz: español.
-- Undecided: cómo se fija la contraseña inicial (variable de entorno en el compose es lo previsto); si la búsqueda cubre también ingredientes o solo el título.
+- La contraseña inicial se fija con `ADMIN_INITIAL_PASSWORD` en `.env`.
+- La búsqueda es solo por título, sin distinguir mayúsculas ni tildes.
+- Ingredientes y pasos se editan como listas de líneas (añadir, quitar, reordenar).
+- En la receta: tocar un paso lo marca como actual y se recuerda en ese dispositivo; interruptor para mantener la pantalla encendida.
 
 ## Evidence on Hand
 
