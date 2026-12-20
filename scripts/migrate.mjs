@@ -14,7 +14,7 @@ if (!url) {
 const here = path.dirname(fileURLToPath(import.meta.url));
 const migrationsFolder = path.resolve(here, "..", "drizzle");
 
-const sql = postgres(url, { max: 1 });
+const sql = postgres(url, { max: 1, onnotice: () => {} });
 for (let attempt = 1; ; attempt++) {
   try {
     await sql`select 1`;

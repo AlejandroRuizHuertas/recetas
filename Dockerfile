@@ -25,6 +25,9 @@ COPY --from=build --chown=app:app /app/.next/static ./.next/static
 COPY --from=build --chown=app:app /app/public ./public
 COPY --from=build --chown=app:app /app/drizzle ./drizzle
 COPY --from=build --chown=app:app /app/scripts/migrate.mjs ./scripts/migrate.mjs
+# El build standalone no incluye lo que usa el script de migraciones.
+COPY --from=build --chown=app:app /app/node_modules/drizzle-orm ./node_modules/drizzle-orm
+COPY --from=build --chown=app:app /app/node_modules/postgres ./node_modules/postgres
 USER app
 EXPOSE 3999
 CMD ["sh", "-c", "node scripts/migrate.mjs && node server.js"]
