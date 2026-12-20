@@ -1,6 +1,7 @@
 services:
   db:
     image: postgres:17-alpine
+    container_name: recetario-db
     restart: unless-stopped
     environment:
       POSTGRES_DB: recetario
@@ -16,6 +17,8 @@ services:
 
   web:
     build: .
+    image: recetario-web
+    container_name: recetario-web
     restart: unless-stopped
     depends_on:
       db:
@@ -33,6 +36,10 @@ services:
 
   tunnel:
     image: cloudflare/cloudflared:latest
+    container_name: recetario-tunnel
+    dns:
+      - 1.1.1.1
+      - 1.0.0.1
     restart: unless-stopped
     depends_on:
       - web
